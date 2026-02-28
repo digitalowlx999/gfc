@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --card-bg: rgba(0, 0, 0, 0.03);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --input-bg: rgba(0, 0, 0, 0.05);
+  --input-border: rgba(0, 0, 0, 0.1);
+  --input-focus-border: rgba(0, 0, 0, 0.3);
+  --text-muted: rgba(0, 0, 0, 0.4);
+  --text-semi: rgba(0, 0, 0, 0.6);
+  --accent-gradient: linear-gradient(135deg, #000000 0%, #444444 100%);
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-border: rgba(255, 255, 255, 0.1);
+  --input-focus-border: rgba(255, 255, 255, 0.3);
+  --text-muted: rgba(255, 255, 255, 0.4);
+  --text-semi: rgba(255, 255, 255, 0.6);
+  --accent-gradient: linear-gradient(135deg, #ffffff 0%, #a1a1a1 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --input-bg: rgba(255, 255, 255, 0.05);
+    --input-border: rgba(255, 255, 255, 0.1);
+    --input-focus-border: rgba(255, 255, 255, 0.3);
+    --text-muted: rgba(255, 255, 255, 0.4);
+    --text-semi: rgba(255, 255, 255, 0.6);
+    --accent-gradient: linear-gradient(135deg, #ffffff 0%, #a1a1a1 100%);
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  margin: 0;
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background-attachment: fixed;
+}
+
+/* Base Light Mode Gradient */
+body {
+  background: radial-gradient(circle at 50% 50%, #fefefe 0%, #f8f8f8 100%);
+}
+
+/* Dark Mode Gradients */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) body {
+    background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0a0a0a 100%);
+  }
+}
+
+.dark body {
+  background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0a0a0a 100%) !important;
+}
+
+@layer components {
+  .glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    border-color: var(--card-border);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .glass-input {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--foreground);
+    transition: all 0.3s ease;
+  }
+
+  .glass-input:focus {
+    background: var(--input-bg);
+    border-color: var(--input-focus-border);
+    outline: none;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.03);
+  }
+
+  .premium-gradient-text {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+  }
+
+  .text-muted {
+    color: var(--text-muted);
+  }
+
+  .text-semi {
+    color: var(--text-semi);
+  }
+}
+
+/* Premium Animations */
+@keyframes flicker {
+  0% {
+    opacity: 0.97;
+  }
+
+  5% {
+    opacity: 0.95;
+  }
+
+  10% {
+    opacity: 0.9;
+  }
+
+  15% {
+    opacity: 0.95;
+  }
+
+  20% {
+    opacity: 0.98;
+  }
+
+  25% {
+    opacity: 0.95;
+  }
+
+  30% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    top: 0%;
+  }
+
+  100% {
+    top: 100%;
+  }
+}
+
+@keyframes terminal-scroll {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+  }
+}
+
+.terminal-text {
+  font-family: var(--font-mono);
+  text-shadow: 0 0 5px rgba(34, 197, 94, 0.5);
+  animation: flicker 0.1s infinite;
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(59, 130, 246, 0.8), transparent);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 1);
+  z-index: 10;
+  animation: scan-line 2s linear infinite;
+}
+
+.glass-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.group:hover .glass-glow {
+  opacity: 1;
+}
+
+.premium-gradient-text-alt {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400;
+}
